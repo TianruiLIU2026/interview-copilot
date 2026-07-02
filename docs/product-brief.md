@@ -27,9 +27,9 @@ Its goal is to help users build a complete understanding of one interview before
 
 ## Goal
 
-Help job candidates quickly understand how well their resume matches a job description and what they should prepare before an interview.
+Help users build a complete understanding of one upcoming interview within 10 minutes.
 
-Users should be able to prepare for one interview within 10 minutes.
+The goal is not to tell users a resume match score. A score has limited practical value because hiring decisions are controlled by recruiters and interviewers. The product should help users understand the company, the role, their preparation gaps, and how to position their experience in the interview.
 
 ## Target User
 
@@ -45,15 +45,23 @@ Tomorrow I have an interview. I upload my Resume and JD. Within 10 minutes, I un
 
 - The company
 - The role
-- Resume matching
-- Interview questions
+- Interview strategy
+- Interview questions and preparation
 - Knowledge gaps
+
+## MVP Output Sections
+
+1. Company Intelligence
+2. Role Analysis & Knowledge Map
+3. Interview Strategy
+4. Interview Questions & Preparation
 
 ## Success Metrics
 
 - Interview preparation can be completed within 10 minutes.
 - Users receive key interview information in one place.
 - Users no longer need to switch between multiple websites for basic preparation.
+- Users know which experiences to emphasize and how to prepare their interview stories.
 
 ## MVP Principle
 

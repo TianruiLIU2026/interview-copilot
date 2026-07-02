@@ -50,7 +50,9 @@ AI output must be careful, source-aware, and honest.
 
 ## Resume Analysis Principles
 
-Do not simply give the user's resume a score.
+Do not simply give the user's resume a score. Do not generate resume match scores unless explicitly requested.
+
+Prefer interview strategy over resume scoring.
 
 Resume analysis should help users:
 
@@ -71,6 +73,8 @@ At minimum, interview preparation should include:
 2. Why the interviewer may ask those questions.
 3. Answering strategies, not fixed answers.
 4. Related knowledge points.
+
+Company analysis should distinguish official sources, community discussions, and AI inference. If source confidence is low, clearly state uncertainty.
 
 ## Scope Protection
 

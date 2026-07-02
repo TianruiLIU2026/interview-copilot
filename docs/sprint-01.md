@@ -2,18 +2,23 @@
 
 ## Objective
 
-Build the first MVP workflow for resume and job description analysis.
+Build a clickable UI prototype for structured interview preparation from a resume and job description.
 
 ## Scope
 
 - Upload Resume.
 - Upload JD.
 - Click Analyze.
-- Output analysis result.
+- Navigate to a result page with mock analysis.
+- Display Company Intelligence.
+- Display Role Analysis & Knowledge Map.
+- Display Interview Strategy.
+- Display Interview Questions & Preparation.
+- Support JD image uploads at the UI file input level.
 
-## Current Initialization Scope
+## Current Sprint 1 Prototype Scope
 
-This stage only initializes the project. It does not implement the Sprint 1 business workflow yet.
+This stage implements a clickable UI prototype only. Result content is mock data.
 
 ## Explicit Non-Goals
 
@@ -21,18 +26,20 @@ This stage only initializes the project. It does not implement the Sprint 1 busi
 - No login.
 - No OpenAI API integration.
 - No saved history.
+- No real web search.
+- No OCR.
+- No real interview experience crawling.
 - No workspace system.
 - No interview memory.
 - No complex architecture.
 
-## Acceptance Criteria for Project Initialization
+## Acceptance Criteria for Sprint 1 UI Prototype
 
-- Next.js project structure exists.
-- README exists.
-- AGENTS.md exists.
-- `docs/product-brief.md` exists.
-- `docs/sprint-01.md` exists.
-- `docs/roadmap.md` exists.
+- Homepage has Resume upload and JD upload areas.
+- Resume upload accepts PDF and DOCX.
+- JD upload accepts PDF, DOCX, TXT, PNG, JPG, and JPEG.
+- Analyze button navigates to the result page.
+- Result page displays the four updated result modules with mock content.
 - No database dependency is added.
 - No authentication dependency is added.
 - No OpenAI dependency or API call is added.

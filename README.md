@@ -10,9 +10,10 @@ Current MVP:
 
 - Resume Upload
 - JD Upload
-- Company Analysis
-- Resume Matching
-- Interview Preparation
+- Company Intelligence
+- Role Analysis & Knowledge Map
+- Interview Strategy
+- Interview Questions & Preparation
 
 ## Current Stage
 

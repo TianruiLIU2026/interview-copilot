@@ -1,40 +1,70 @@
 # Roadmap
 
-## Sprint 1
+更新：2026-09-16。Sprint 1 已完成；Sprint 2 尚未开始。
 
-Build the clickable UI prototype with mock data:
+## Sprint 1：完成的面试问题结果原型
 
-- Resume upload
-- JD upload
-- Analyze navigation
-- Updated interview preparation structure
-- Company Intelligence
-- Role Analysis & Knowledge Map
-- Interview Strategy
-- Interview Questions & Preparation
+已完成：
 
-No database, login, OpenAI API, or saved history.
+1. Company、Job Title、可选 JD 的输入形态。
+2. 以面试问题而非面经文章为中心的结果页原型。
+3. 问题级 A / B / C 相关性分组；判断同时考虑来源公司/岗位、问题本身与目标岗位。
+4. 每个标准化问题保留一个或多个可点击原始来源，以及可得的面试轮次、seniority 等轻量标签。
+5. 相似问题的标准化合并示例；不展示抓取统计、crawler 状态、人工审阅或内部置信度。
 
-## Sprint 2
+当前数据为本地静态样本，用于验证产品形态；没有实现真实检索、爬虫、登录、数据库或 LLM 自动抽取。
 
-Add real AI analysis from Resume and JD text:
+## Sprint 2：Real Retrieval Integration
 
-- OpenAI API integration
-- Real analysis from Resume and JD text
-- Basic prompt design
+目标：在保留 Sprint 1 问题级结果结构的前提下，用真实 Nowcoder 与 Xiaohongshu 获取替换当前静态样本。
 
-## Sprint 3
+优先级 P0：
 
-Add source-based company and interview research:
+1. 完成 GitHub crawler 的内部工程审计：License、登录/Cookie 依赖、验证码与访问限制、title/URL/content 稳定性；绝不将 Cookie 或凭据写入仓库。
+2. 只接入 Nowcoder 与 Xiaohongshu 的合规获取方式；不绕过 robots、登录或验证码。
+3. URL 去重、正文提取、问题抽取与相似问题合并。
+4. 为每个问题保存标准问法、原始问法/支持片段、来源标题、URL、可得的 interview_stage 与 seniority。
+5. 依据目标 Company、Job Title、可选 JD 做问题级 A/B/C 分类，并保持现有结果页卡片结构。
 
-- Company research
-- Source-based analysis
-- Interview experience collection
-- Source citation and confidence display
+交付：从输入到问题结果页的真实来源闭环，以及来源获取限制、质量与成本记录。
 
-## Sprint 4
+不在本 Sprint 实现数据库、账号、历史记录、职位管理或新的用户工作区。
 
-- Resume memory
-- Job workspace
-- Interview memory
-- Interview reflection
+若平台无法稳定合规读取，明确呈现覆盖限制；不将搜索摘要或手动录入演示宣称为自动检索完成。
+
+## Sprint 3：聚类与 Interview Intelligence 报告（Phase 1）
+
+目标：将可追溯的面经集合转化为比人工整理更有用的报告。
+
+优先级 P0：
+
+1. 从独立面经抽取题目、主题、追问、岗位上下文及证据片段。
+2. 语义聚类但保留题目变体；在程序中计算独立样本频次，处理误合并和转载。
+3. 实现两个报告模块：高频面试问题、考察重点与准备方向；来源贯穿每条结论并在底部汇总。
+4. 每条重要结论连接证据；不同岗位、部门、地区或时期的差异只在相关条目中说明。
+5. 增加进度、部分成功、样本不足、限流等待和可恢复错误；设置整体时间与 token 预算。
+6. 用 Product Brief 中的人工对照试验完成 MVP 评估。
+
+交付：公司 + 岗位到报告的可用闭环，以及质量、延迟、成本、覆盖和用户反馈记录。
+
+退出条件：达到 Product Brief 的来源、质量、速度及用户价值门槛后，review 是否进入 Phase 2。没通过时优先修复检索、去重、聚类或证据质量，不增加功能面。
+
+## Phase 2：JD + Resume 交叉分析
+
+仅在 Phase 1 通过后排期，不预设 Sprint 编号。
+
+- 对比 JD 要求与实际面经考察重点，展示双向差异及证据。
+- 映射 Resume 经历、事实缺口和准备 Gap；不输出简单匹配分数。
+- 复用已有文本输入基础，评估旧分析结构，避免把旧输出直接套到研究报告上。
+
+## Phase 3：Personal Interview Strategy
+
+以前两阶段为依据，输出重点经历、必备项目 Story、问题到经历的映射、个人定位、知识补齐与最终准备计划。
+
+## 持续暂缓
+
+投递与 Offer/结果跟踪、自动投递、推荐职位、简历润色、Cover letter、求职 CRM、Dashboard、Workspace、登录和历史管理均不作为后续默认 Sprint。数据库和任务队列仅在已测量的运行约束要求时另行 review。
+
+## 当前 Review 边界
+
+本次交付可复跑的 retrieval validation 脚本与运行报告，不接入产品页面、数据库、LLM 总结或付费搜索服务。自动发现尚未通过验收；搜索服务选型、费用配置和产品化采集实现等待 review；不提交或推送代码。

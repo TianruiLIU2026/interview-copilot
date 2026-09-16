@@ -4,13 +4,13 @@ This file defines how AI coding agents should work in this repository. It is the
 
 ## Product Direction
 
-Interview Copilot helps candidates prepare for interviews by analyzing a resume against a job description.
+Interview Copilot is an Interview Intelligence Agent: company and role input leads to research across public interview experiences, deduplication, clustering, and source-backed intelligence.
 
-Sprint 1 should prove the core workflow before adding persistence, accounts, workspaces, or long-term memory.
+Sprint 1 is complete. The current product shape is Company + Job Title + optional JD leading to question-centric, source-backed interview results. Sprint 2 will validate real retrieval; JD/resume comparison and personal strategy remain future work. Sprint 1 sections below describe historical constraints, not current implementation status.
 
 ## Product Philosophy
 
-Interview Copilot is not an AI chatbot. It is an AI-powered interview preparation workspace.
+Interview Copilot automates interview-experience research. Workspace management, application tracking, resume polishing, and job CRM are deferred.
 
 Every feature should help users better prepare for one upcoming interview. The goal is to reduce interview preparation time while improving preparation quality.
 
@@ -132,3 +132,4 @@ Keep documentation short and practical. The current docs are:
 - `docs/product-brief.md`
 - `docs/sprint-01.md`
 - `docs/roadmap.md`
+- `docs/technical-architecture.md`

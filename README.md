@@ -6,7 +6,7 @@
 
 2026-09-15 调整产品方向。Phase 1 优先自动面经研究，Phase 2 再加入 JD/Resume 交叉分析，Phase 3 形成个人面试策略。
 
-当前代码仍为 Sprint 1 的 Resume/JD 文本分析原型，已有 Groq/OpenAI 服务端调用和四模块结果页。新公司/岗位检索与六模块研究报告尚未实现，本次仅更新文档，等待 review。
+当前 Sprint 2 已接入 Nowcoder 直连、小红书受限直连、问题抽取、质量过滤、两阶段准备题归并和问题中心 `/review`。小红书因账号/会话反爬限制不作为可靠生产依赖；Web Search 来源发现属于 Sprint 3。
 
 ## 产品文档
 
@@ -19,9 +19,17 @@
 
 技术栈：Next.js App Router、TypeScript、Tailwind CSS；当前无数据库和登录。
 
-安装依赖：`pnpm install`。在 `.env.local` 中配置 `GROQ_API_KEY`，或使用 `OPENAI_API_KEY`；可用 `AI_MODEL` 指定模型。配置 Groq 时现有代码优先使用 Groq。密钥仅供服务端读取，不提交环境文件。
+安装依赖：`pnpm install`。模型调用使用 Huawei MaaS，在 `.env.local` 中配置以下变量。密钥仅供服务端读取，不提交环境文件；旧 Groq/OpenAI 配置不再用于模型调用。
 
-运行 `pnpm dev`，打开 http://localhost:3000。当前入口仍需 Resume/JD 文本，新面经研究入口尚未开发。
+```dotenv
+HUAWEI_MAAS_API_KEY=your_api_key_here
+HUAWEI_MAAS_BASE_URL=https://api-ap-southeast-1.modelarts-maas.com/openai/v1
+HUAWEI_MAAS_MODEL=glm-5.2
+```
+
+修改环境变量后重新启动开发服务器。
+
+运行 `pnpm dev`，打开 http://localhost:3000。当前入口为 `/review`，输入公司和岗位后执行 Sprint 2 面经研究流程；JD/Resume 交叉分析属于后续阶段。
 
 检查：`pnpm lint`、`pnpm build`。先停止开发服务器再进行生产构建，完成后重新启动开发服务器，避免共享 `.next` 目录导致缓存冲突。
 

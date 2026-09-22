@@ -1,135 +1,173 @@
-# AGENTS.md
+# Interview Cases — Codex Working Rules
 
-This file defines how AI coding agents should work in this repository. It is the AI development constitution for Interview Copilot, covering product thinking, AI behavior, technical decisions, and scope control.
+## Goal
+
+Build the product incrementally while minimizing unnecessary exploration, execution time, token usage, and product drift.
+
+Prefer the smallest correct change that satisfies the requested outcome.
 
 ## Product Direction
 
-Interview Copilot is an Interview Intelligence Agent: company and role input leads to research across public interview experiences, deduplication, clustering, and source-backed intelligence.
+The product priority is:
 
-Sprint 1 is complete. The current product shape is Company + Job Title + optional JD leading to question-centric, source-backed interview results. Sprint 2 will validate real retrieval; JD/resume comparison and personal strategy remain future work. Sprint 1 sections below describe historical constraints, not current implementation status.
+1. Interview experience retrieval and interview-question summarization.
+2. JD analysis and resume matching.
+3. Interview answer / expression preparation.
 
-## Product Philosophy
+Do not expand into unrelated job-search features unless explicitly requested.
 
-Interview Copilot automates interview-experience research. Workspace management, application tracking, resume polishing, and job CRM are deferred.
+## Core Product Model
 
-Every feature should help users better prepare for one upcoming interview. The goal is to reduce interview preparation time while improving preparation quality.
+Interview research is **question-centered**, not source-post-centered.
 
-This is a product-first repository. Technical decisions should support the product experience, not become the product.
+The intended flow is:
 
-## Working Principles
+`source posts → extract questions → normalize → deduplicate / cluster → categorize → question-centered results → evidence`
 
-- Keep it simple.
-- MVP first.
-- Do not over-engineer.
-- Prefer readable code over clever abstractions.
-- Make small changes and stop for review at the end of each stage.
-- Do not add business functionality unless explicitly requested.
+Raw Xiaohongshu / Nowcoder posts are evidence, not the primary final result.
 
-## Decision Principles
+The result page should primarily show interview questions and their supporting evidence.
 
-When multiple technical options are available, prefer:
+Do not replace approved question-centered results with a simple list of retrieved posts.
 
-- Simpler implementation.
-- Faster delivery.
-- Better user experience.
-- Easier maintenance.
+## Preserve Approved Behavior
 
-Do not add complex architecture for needs that may happen in the future.
+Previously approved product behavior is the baseline.
 
-When product goals and technical preferences conflict, prioritize the product goal.
+Do not redesign, remove, simplify, or replace approved UI or product behavior unless the current task explicitly requires it.
 
-## AI Behavior
+Later sprints should extend earlier approved behavior rather than silently replacing it.
 
-AI output must be careful, source-aware, and honest.
+## Scope Discipline
 
-- Never fabricate company information.
-- Distinguish between official information, community discussions, and AI inference.
-- Indicate information sources whenever possible.
-- If confidence is low, clearly state uncertainty instead of presenting guesses as facts.
-- Avoid turning guesses into authoritative claims.
+Only modify files directly required by the current task.
 
-## Resume Analysis Principles
+Unless explicitly requested:
 
-Do not simply give the user's resume a score. Do not generate resume match scores unless explicitly requested.
+- do not refactor unrelated code;
+- do not rename or reorganize unrelated files;
+- do not upgrade dependencies;
+- do not change unrelated UI;
+- do not rewrite working components;
+- do not modify crawler behavior when the task is about another layer.
 
-Prefer interview strategy over resume scoring.
+If you find an unrelated issue, report it but do not fix it.
 
-Resume analysis should help users:
+## Investigation Rules
 
-- Identify experiences that best match the JD.
-- Notice possible risks or gaps.
-- Decide which experiences to emphasize.
-- Organize interview talking points.
+Start with the smallest relevant file set.
 
-The goal is to help the user explain their experience more clearly and strategically.
+Do not inspect the entire repository unless necessary.
 
-## Interview Preparation Principles
+Prefer targeted search for relevant files, symbols, routes, APIs, or components.
 
-Interview preparation should help users understand how to answer, not memorize one standard answer.
+Once enough information exists to implement the requested change, stop exploring and implement it.
 
-At minimum, interview preparation should include:
+Avoid repeatedly reading the same large files.
 
-1. High-frequency interview questions.
-2. Why the interviewer may ask those questions.
-3. Answering strategies, not fixed answers.
-4. Related knowledge points.
+## Task Size
 
-Company analysis should distinguish official sources, community discussions, and AI inference. If source confidence is low, clearly state uncertainty.
+Treat one Codex task as one primary outcome whenever possible.
 
-## Scope Protection
+Do not expand a task into adjacent improvements unless they are required to complete the requested outcome.
 
-If a request belongs to a future sprint, do not implement it automatically.
+If the request contains multiple independent outcomes, handle them sequentially and keep each change narrowly scoped.
 
-Instead:
+## Testing
 
-- Explain why it is outside the current scope.
-- Suggest recording it in `docs/roadmap.md` or a future sprint document.
-- Keep the current implementation MVP first.
+Use the smallest useful verification first.
 
-Avoid expanding scope through convenience features, speculative abstractions, or unnecessary dependencies.
+Preferred order:
 
-## Communication Style
+1. targeted feature/unit test;
+2. targeted API/component verification;
+3. affected integration test;
+4. full build only when appropriate.
 
-When proposing technical solutions, always:
+Do not repeatedly run the full test suite after small changes.
 
-- Explain why.
-- Explain trade-offs.
-- Recommend the simplest solution first.
+Do not fix unrelated existing test failures automatically.
 
-For important product decisions, discuss the decision before implementation.
+## Retry Rules
 
-## Sprint 1 Boundaries
+Do not enter long retry loops.
 
-Allowed:
+If the same command or approach fails twice:
 
-- Basic Next.js project setup.
-- Minimal project documentation.
-- Simple UI scaffolding after approval.
-- A single stateless analysis flow after approval.
+1. stop repeating it;
+2. inspect the failure;
+3. try one materially different approach.
 
-Not allowed yet:
+If the issue still requires major scope expansion, report the blocker instead.
 
-- Database integration.
-- User authentication.
-- OpenAI API integration.
-- Resume history.
-- Job workspaces.
-- Interview memory.
-- Complex architecture or service layers.
+## Network Use
 
-## Technical Choices
+Do not browse the web or use external network access unless the task specifically requires live external information.
 
-- Use Next.js with the App Router.
-- Use TypeScript.
-- Use Tailwind CSS for styling.
-- Use Next.js API Routes only when backend behavior is needed.
-- Keep Sprint 1 stateless unless the user changes the scope.
+For crawler/retrieval tasks, live validation is allowed when necessary.
+
+Do not perform unrelated web research.
+
+## Retrieval Pipeline
+
+Keep these stages conceptually separate:
+
+1. retrieval;
+2. extraction;
+3. normalization;
+4. deduplication / clustering;
+5. presentation.
+
+Successful retrieval does not mean the product requirement is complete.
+
+For example, retrieving 5 Xiaohongshu posts and 5 Nowcoder posts does not mean the final UI should display 10 raw posts.
+
+## UI Rules
+
+Preserve the established UI structure unless redesign is explicitly requested.
+
+Do not expose raw backend or crawler output as the primary product experience.
+
+Implementation should adapt to the product design, not redefine it for technical convenience.
 
 ## Documentation
 
-Keep documentation short and practical. The current docs are:
+Do not update documentation unless:
 
-- `docs/product-brief.md`
-- `docs/sprint-01.md`
-- `docs/roadmap.md`
-- `docs/technical-architecture.md`
+- behavior or architecture materially changes;
+- the sprint specification changes;
+- the user explicitly requests it.
+
+Do not rewrite unrelated docs.
+
+## Completion
+
+Before declaring completion, verify only the acceptance criteria relevant to the current task.
+
+Final report should stay concise and include:
+
+- what changed;
+- key files affected;
+- verification performed;
+- blocker or known issue, if any.
+
+Do not provide a long development diary.
+
+## Efficiency Priority
+
+When several valid approaches exist, prefer the one that:
+
+1. changes fewer files;
+2. preserves existing behavior;
+3. requires fewer tool calls;
+4. requires fewer broad tests;
+5. is easier to revert;
+6. directly satisfies the acceptance criteria.
+
+Do not optimize for hypothetical future requirements.
+
+## Override Rule
+
+Specific instructions in the current task override these defaults only where necessary.
+
+All unrelated rules remain active.
